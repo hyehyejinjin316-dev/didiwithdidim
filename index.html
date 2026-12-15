@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>꾹디딤 | 오늘의 한 걸음, 내일의 안심</title>
+<style>
+
+:root{--pink:#cf918a;--rose:#a66059;--blush:#f5d5cf;--beige:#f3e1cd;--cream:#fff8f1;--ink:#513f39;--muted:#816b61;--line:#eadbd0;--white:#fffdfa;--green:#54764e;--shadow:0 8px 26px #735b5310}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font:15px/1.55 'NanumSquareRound','Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif}
+button,input,select,textarea{font:inherit}
+button,a,input,select,textarea{touch-action:manipulation}
+button{cursor:pointer;border:1px solid var(--line);background:white;color:var(--ink);border-radius:13px;padding:9px 13px;font-weight:700;line-height:1.3}
+button:hover{background:#f9e9e3}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #a66059;outline-offset:2px}
+button.primary{background:#a66059;color:white;border-color:#a66059}
+button.danger{background:#a84450;color:#fff;border-color:#a84450}
+button.small{font-size:12px;padding:7px 9px}
+button.active{background:var(--blush);border-color:#d4a09a;color:#783e39}
+button:disabled{opacity:.5;cursor:default}
+a{color:var(--rose)}
+input,select,textarea{border:1px solid #d8c5b9;border-radius:10px;padding:9px;background:#fff;color:var(--ink);max-width:100%;min-width:0}
+input[type=range]{width:100%;accent-color:var(--rose)}
+h1,h2,h3,p{margin:0}
+h1{font-size:23px;letter-spacing:-1px}
+h2{font-size:20px;letter-spacing:-.6px}
+h3{font-size:15px}
+small,.muted{color:var(--muted);font-size:12px}
+.mast{position:sticky;top:0;z-index:5;background:#fff8f1f5;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:12px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px}
+.brand svg{width:43px;height:43px}
+.brand strong{font-size:23px;color:var(--rose);letter-spacing:-1px}
+.brand small{display:block}
+.nav{display:flex;flex-wrap:wrap;gap:6px}
+.nav a{padding:8px 12px;text-decoration:none;border:1px solid transparent;border-radius:10px;font-weight:700;font-size:13px}
+.nav a.current{background:var(--blush);color:#783e39}
+.subhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:16px 0 12px}
+.eyebrow{font-size:11px;font-weight:800;letter-spacing:1px;color:var(--rose)}
+.demo{font-size:11px;border:1px solid #ddc3b2;background:#fff6eb;border-radius:99px;padding:4px 10px;white-space:nowrap}
+.layout{padding:0 20px 22px;max-width:1600px;margin:auto;display:grid;gap:14px;align-items:start}
+.layout.all{grid-template-columns:minmax(390px,1.55fr) minmax(260px,1fr) minmax(260px,1fr)}
+.layout.single{grid-template-columns:1fr;max-width:1000px}
+.layout.single.mobile{max-width:520px}
+.panel{min-width:0}
+.phone{background:#fffaf5;border:1px solid var(--line);border-radius:24px;padding:13px;box-shadow:var(--shadow)}
+.stack{display:grid;gap:10px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:17px;padding:13px;box-shadow:0 3px 12px #735b5306;min-width:0}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.between{justify-content:space-between}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.full{width:100%}
+.hero{text-align:center;border-radius:18px;padding:15px 10px;display:grid;gap:7px;justify-items:center}
+.hero h2{font-size:21px}
+.hero .art{width:100px;height:75px}
+.hero .bigicon{font-size:30px}
+.status-normal{background:#e8efe2;color:#43633e}
+.status-wait{background:#faedc9;color:#805b13}
+.status-warn{background:#f8e2cf;color:#93521f}
+.status-help{background:#f7dce0;color:#91333e}
+.status-away{background:#e3eaf5;color:#405c84}
+.status-confirm{background:#e8efe2;color:#43633e}
+.status-label{font-size:12px;font-weight:800}
+.metric strong{font-size:22px;display:block;letter-spacing:-.7px}
+.metric small{display:block}
+.footnav{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:12px;border-top:1px solid var(--line);padding-top:9px}
+.footnav button{border:0;background:transparent;padding:8px 2px;font-size:11px;display:grid;gap:4px;justify-items:center;white-space:nowrap}
+.footnav button span{font-size:19px;line-height:1}
+.footnav button.active{background:var(--blush);color:#783e39}
+.bubble{padding:10px 12px;border-radius:12px;background:#f3e9df;max-width:90%;white-space:pre-wrap;overflow-wrap:anywhere}
+.bubble.mine{background:#f5d5cf;justify-self:end}
+.bubble small{display:block}
+.timeline{display:grid;gap:6px}
+.event{border-bottom:1px solid #f1e6dc;padding:6px 0;font-size:12px;overflow-wrap:anywhere}
+.event:last-child{border:0}
+.event time{color:var(--muted);font-size:11px;display:block}
+.chart{height:112px;display:flex;align-items:stretch;gap:5px;margin-top:9px}
+.barcol{flex:1;display:grid;grid-template-rows:15px 1fr 19px;text-align:center;font-size:10px;min-width:0}
+.bartrack{display:flex;align-items:flex-end;justify-content:center}
+.bar{width:65%;min-width:8px;background:#cf918a;border-radius:5px 5px 1px 1px}
+.room{padding:8px;background:#f6e7d7;border-radius:16px;overflow:hidden}
+.room svg{display:block;width:100%;height:auto;max-height:410px;user-select:none;touch-action:manipulation}
+.simcard{display:grid;gap:10px}
+.simgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.robot{width:100px;height:105px;display:block;margin:0 auto}
+.robot .lamp{animation:pulse 1s infinite alternate}
+@keyframes pulse{to{opacity:.35}
+}
+.flow{display:flex;align-items:center;justify-content:space-around;gap:4px;text-align:center;font-size:10px}
+.flow .node{flex:1;background:#f8eee7;border:1px solid var(--line);padding:7px 2px;border-radius:9px;min-width:0}
+.flow .node.hot{background:#f5d5cf;border-color:#ce938c}
+.flow b{display:block;font-size:18px}
+.log{max-height:125px;overflow:auto;background:#f7eee5;border-radius:10px;padding:7px 10px}
+.log div{font-size:11px;margin:3px 0}
+.dpad{display:grid;grid-template-columns:repeat(3,36px);justify-content:center;gap:3px}
+.dpad button{padding:7px}
+.meter{height:7px;border-radius:20px;background:#f0e0d3;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--pink)}
+.large{font-size:18px}
+.large h2{font-size:25px}
+.large button{font-size:16px;min-height:44px}
+.large small,.large .muted{font-size:15px}
+.large .footnav button{font-size:12px}
+.toast{position:fixed;right:18px;bottom:18px;z-index:20;max-width:350px;padding:15px 20px;color:white;background:#8b514c;border-radius:15px;box-shadow:0 6px 20px #0002;white-space:pre-wrap}
+.toast:empty{display:none}
+.notice{padding:9px 12px;background:#f8e9dd;border-radius:12px;font-size:12px}
+.hint{font-size:11px;color:var(--muted)}
+.rangeLabel{display:flex;justify-content:space-between;align-items:center}
+.split{display:flex;gap:5px}
+.split input{flex:1;width:100%}
+.soft{background:#f9e7e2}
+.scroll{max-height:280px;overflow:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.footer{text-align:center;color:var(--muted);font-size:11px;padding:8px 15px 25px}
+.kbd{font-size:11px;border:1px solid #dbc9bb;padding:2px 5px;border-radius:4px}
+.legend{font-size:11px;display:flex;gap:10px;flex-wrap:wrap}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#83a67e;margin-right:4px}
+.dangerText{color:#9a3945}
+.clock{font-variant-numeric:tabular-nums}
+.space{height:3px}
+@media(max-width:1000px){.layout.all{grid-template-columns:1fr 1fr}
+.layout.all .sim{grid-column:1/-1}
+.layout.all .room svg{max-height:340px}
+}
+@media(max-width:580px){.layout.all{grid-template-columns:1fr}
+.layout{padding:0 10px 15px}
+.mast{padding:10px}
+.nav a{padding:6px 8px}
+.phone{padding:10px}
+.subhead{padding-top:12px}
+.simgrid{grid-template-columns:1fr 1fr}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}
+}
+
+
+.nav .reset-top{border:1px solid #a66059;background:#fff8f1;color:#783e39;font-weight:800;border-radius:10px;padding:8px 12px;white-space:nowrap;cursor:pointer}.nav .reset-top:hover{background:#f5d5cf}.nav .reset-top:focus-visible{outline:3px solid #a66059;outline-offset:2px}
+
+
+#resetOverlay[hidden]{display:none!important}#resetOverlay{position:fixed;inset:0;background:#49322d77;z-index:99999;display:grid;place-items:center;padding:20px}#resetOverlay .reset-dialog{background:#fff8f1;color:#735b53;border-radius:20px;padding:24px;width:min(380px,100%);box-shadow:0 12px 40px #49322d44}#resetOverlay h2{margin:0 0 12px;font-size:21px}#resetOverlay p{line-height:1.6}#resetOverlay .reset-actions{display:flex;gap:10px;justify-content:flex-end}#resetOverlay button{padding:12px 16px;border-radius:12px;border:1px solid #a66059;cursor:pointer;font:inherit}#resetConfirm{background:#a66059;color:white}#resetCancel{background:white;color:#735b53}
+</style>
+</head>
+<body>
+<header class="mast">
+<div class="brand">
+<svg viewBox="0 0 60 60" aria-hidden="true">
+<rect x="3" y="36" width="54" height="17" rx="7" fill="#cf918a"/>
+<rect x="3" y="32" width="54" height="16" rx="7" fill="#f5d5cf"/>
+<g transform="translate(30 22) rotate(13)" fill="#a66059">
+<ellipse rx="7" ry="12"/>
+<circle cx="-6" cy="-13" r="3"/>
+<circle cx="1" cy="-15" r="2.7"/>
+<circle cx="6" cy="-12" r="2"/>
+</g>
+</svg>
+<div>
+<strong>꾹디딤</strong>
+<small>오늘의 한 걸음, 내일의 안심.</small>
+</div>
+</div>
+<nav class="nav" id="nav">
+</nav>
+</header>
+<main class="layout" id="app">
+</main>
+<div id="toast" class="toast" role="status" aria-live="polite">
+</div>
+<div id="resetOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="resetTitle"><div class="reset-dialog"><h2 id="resetTitle">전체 초기화할까요?</h2><p>세 화면의 시연 기록, 시간, 메시지와 설정을 모두 처음 상태로 되돌립니다.</p><div class="reset-actions"><button type="button" id="resetCancel">취소</button><button type="button" id="resetConfirm">초기화 실행</button></div></div></div>
+<footer class="footer">학교 해커톤 후속 프로젝트 · 가상 센서와 브라우저 내부 연동 · 실제 안전 모니터링, 문자, 전화, 신고 기능이 아닙니다.</footer>
+<script>
+
+'use strict';
+const KEY='kkukdidim.demo.v1.2', CHANNEL='kkukdidim.sync.v1.2', H=3600000, M=60000, BASE=new Date(2026,11,14,9,0).getTime(), TH=3;
+const view=new URLSearchParams(location.search).get('view')||'all';const mode=['sim','user','guardian','all'].includes(view)?view:'all';
+const app=document.getElementById('app');const tabs={user:'home',guardian:'home'};let large=false,structure=false,auto=false,autoSpeed=30,sound=false,audio=null,toastTimer,channel=null;let drafts={user:'',guardian:''};
+function initial(){return {v:1,rev:0,resetId:0,now:BASE,lastActivity:null,lastCheck:BASE,lastCheckSource:'시연 초기 확인',limit:12,pressure:0,pos:{x:246,y:194},away:null,request:null,urgent:null,events:[{t:BASE,type:'system',text:'시뮬레이션 시작 (초기 안부 확인 가정)'}],messages:[],notices:[],soundRobot:true,soundGuardian:true};}
+function load(){try{let x=JSON.parse(localStorage.getItem(KEY));return x&&x.v===1?x:null}catch(e){return null}}
+let storageOK=true;try{localStorage.setItem(KEY,JSON.stringify(load()||initial()))}catch(e){storageOK=false}
+let state=load()||initial();try{channel=new BroadcastChannel(CHANNEL)}catch(e){}
+function esc(x){return String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function stamp(t){return new Date(t).toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit',hour12:false})}function day(t){return new Date(t).toLocaleDateString('ko-KR',{month:'numeric',day:'numeric'})}function when(t){return day(t)+' '+stamp(t)}function elapsed(t){if(t==null)return '기록 없음';let n=Math.max(0,Math.floor((state.now-t)/M));return n<1?'방금 전':n<60?n+'분 전':Math.floor(n/60)+'시간 '+(n%60?n%60+'분':'')+' 전'}
+function event(s,type,text,t=s.now){s.events.unshift({t,type,text});s.events=s.events.slice(0,600)}function notify(s,to,text,t=s.now){s.notices.unshift({id:Math.random().toString(36).slice(2),t,to,text});s.notices=s.notices.slice(0,120)}
+function anchor(s){return Math.max(s.lastActivity??-Infinity,s.lastCheck??BASE)}
+function openRequest(s,t,reason){if(s.request)return;s.request={at:t,reason,escalated:false};event(s,'request',reason+' · 본인 및 디디에게 안부 확인 요청',t);notify(s,'user',reason+' · 안부를 알려주세요.',t)}
+function evaluate(s){if(s.away&&s.now>=s.away.until){let due=s.away.until;s.away=null;event(s,'away','예상 귀가 시간 초과',due);notify(s,'guardian','귀가 예정 시간이 지났어요.',due);openRequest(s,due,'귀가 여부 확인')}
+ if(!s.away&&!s.request&&s.now>=anchor(s)+s.limit*H){openRequest(s,anchor(s)+s.limit*H,'설정 시간 동안 활동 또는 안부 응답 없음')}
+ if(s.request&&!s.request.escalated&&s.now>=s.request.at+H){s.request.escalated=true;event(s,'alert','1시간 미응답 · 보호자 확인 요청',s.request.at+H);notify(s,'guardian','안부 요청에 1시간 동안 응답이 없어요.',s.request.at+H)}}
+function clearRequest(s){s.request=null}
+function check(s,source){s.lastCheck=s.now;s.lastCheckSource=source;s.urgent=null;clearRequest(s);event(s,'check',source+' · 안부 확인');notify(s,'guardian',source+' · 안부 확인이 전달되었어요.')}
+function pressure(s,val){let before=s.pressure;s.pressure=Math.max(0,Math.min(10,Number(val)||0));if(before<TH&&s.pressure>=TH){s.lastActivity=s.now;event(s,'activity','감압판 활동 감지 · '+s.pressure.toFixed(1)+' N');if(s.request){clearRequest(s);notify(s,'guardian','감압판 활동이 다시 감지되었어요. 직접 안부 확인과는 구분됩니다.')}}else if(before>=TH&&s.pressure<TH){event(s,'sensor','감압판 압력 해제')}}
+function situation(s){if(s.urgent){return s.urgent==='help'?{key:'help',title:'도움 요청',desc:'사용자가 도움이 필요하다고 알려왔어요.',icon:'!'}:s.urgent==='contact'?{key:'warn',title:'연락 요청',desc:'사용자가 연락을 기다리고 있어요.',icon:'☎'}:{key:'help',title:'추가 확인 필요',desc:'보호자가 안전 확인이 어렵다고 기록했어요.',icon:'!'}}if(s.request)return s.request.escalated?{key:'warn',title:'보호자 확인 필요',desc:'안부 확인 요청에 1시간 동안 응답이 없어요.',icon:'!'}:{key:'wait',title:'안부 확인 중',desc:'안부를 확인해 주세요.',icon:'◷'};if(s.away)return {key:'away',title:'외출 중',desc:when(s.away.until)+' 귀가 예정',icon:'↗'};return (s.lastActivity==null||s.events.find(e=>e.type==='activity'||e.type==='check')?.type!=='activity')?{key:'confirm',title:'안부 확인 완료',desc:s.lastCheckSource+' · '+elapsed(s.lastCheck),icon:'♡'}:{key:'normal',title:'최근 활동 확인',desc:'감압판 활동이 감지되었어요. 안전을 단정할 수는 없어요.',icon:'✓'}}
+function toast(text){document.getElementById('toast').textContent=text;clearTimeout(toastTimer);toastTimer=setTimeout(()=>document.getElementById('toast').textContent='',4200)}
+function beep(){if(!sound||!audio)return;try{let o=audio.createOscillator(),g=audio.createGain();o.connect(g);g.connect(audio.destination);o.type='sine';o.frequency.setValueAtTime(660,audio.currentTime);o.frequency.setValueAtTime(880,audio.currentTime+.13);g.gain.setValueAtTime(.06,audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.35);o.start();o.stop(audio.currentTime+.36)}catch(e){}}
+function arm(){try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();audio.resume();sound=true;beep();render();toast('이 화면의 시연 알림음을 켰어요.')}catch(e){toast('이 브라우저에서는 알림음을 사용할 수 없어요.')}}
+function incoming(prev,next){let newNotices=next.notices.filter(n=>!prev.notices.some(p=>p.id===n.id));let relevant=newNotices.filter(n=>mode==='all'||mode===n.to||(mode==='sim'&&n.to==='user'));if(relevant.length){toast(relevant[0].text);if(relevant.some(n=>n.to==='guardian'?next.soundGuardian:next.soundRobot))beep()}}
+function resetUI(){auto=false;autoSpeed=30;structure=false;large=false;sound=false;tabs.user="home";tabs.guardian="home";drafts={user:"",guardian:""};for(const el of app.querySelectorAll("[data-edited]"))delete el.dataset.edited;clearTimeout(toastTimer);document.getElementById("toast").textContent="";document.getElementById("resetOverlay").hidden=true;}
+function resetAll(){document.getElementById('resetOverlay').hidden=false;document.getElementById('resetCancel').focus();}
+function performReset(){const latest=load()||state;const next=initial();next.resetId=Math.max(Date.now(),(latest.resetId||0)+1,(state.resetId||0)+1);next.rev=Math.max(Date.now(),latest.rev+1,state.rev+1);resetUI();state=next;try{localStorage.setItem(KEY,JSON.stringify(next))}catch(e){}try{channel?.postMessage(next)}catch(e){}render();toast('세 화면을 처음 상태로 초기화했어요.');}
+document.getElementById('resetConfirm').addEventListener('click',performReset);document.getElementById('resetCancel').addEventListener('click',()=>{document.getElementById('resetOverlay').hidden=true;});window.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('resetOverlay').hidden=true;});
+function receive(next){if(!next||next.v!==1||next.rev<=state.rev)return;let prev=state;const reset=(next.resetId||0)!==(prev.resetId||0);if(reset)resetUI();state=next;render();if(reset)toast("세 화면을 처음 상태로 초기화했어요.");else incoming(prev,next)}
+function update(fn){let stored=load();let latest=stored&&stored.rev>state.rev?stored:state;let prev=state;let next=JSON.parse(JSON.stringify(latest));fn(next);evaluate(next);next.rev=Math.max(latest.rev+1,Date.now());state=next;try{localStorage.setItem(KEY,JSON.stringify(next))}catch(e){}try{channel?.postMessage(next)}catch(e){}render();incoming(prev,next)}
+window.addEventListener('storage',e=>{if(e.key===KEY&&e.newValue)try{receive(JSON.parse(e.newValue))}catch(x){}});if(channel)channel.onmessage=e=>{const saved=load();receive(saved&&saved.rev>e.data.rev?saved:e.data)};
+function btn(text,act,cls='',data=''){return `<button type="button" class="${cls}" data-act="${act}" ${data}>${text}</button>`}function navlink(v,label){return `<a href="?view=${v}" class="${mode===v?'current':''}">${label}</a>`}document.getElementById('nav').innerHTML=navlink('all','통합 발표')+navlink('sim','하드웨어')+navlink('user','사용자')+navlink('guardian','보호자')+'<button type="button" id="globalReset" class="reset-top">↻ 전체 초기화</button>';document.getElementById('globalReset').addEventListener('click',resetAll);
+function iconArt(){return `<svg class="art" viewBox="0 0 130 90" aria-hidden="true"><circle cx="65" cy="43" r="41" fill="#fff9f0" opacity=".7"/><path d="M25 45 65 11 105 45 V80 H25Z" fill="#fff8f1" stroke="#dfb9a9" stroke-width="2"/><path d="M20 46 65 8 110 46" fill="none" stroke="#cf918a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><rect x="55" y="55" width="20" height="25" rx="4" fill="#e5b4a7"/><path d="M65 47 C41 34 55 25 65 33 C75 25 89 34 65 47" fill="#cf918a"/><rect x="34" y="51" width="13" height="13" rx="3" fill="#e8d3ad"/><rect x="83" y="51" width="13" height="13" rx="3" fill="#e8d3ad"/></svg>`}
+function robot(s,mini=false){let st=situation(s),color=({normal:'#83a67e',confirm:'#83a67e',wait:'#e5bb55',warn:'#e49b61',help:'#e76c7b',away:'#9bb6e0'})[st.key];let eyes=st.key==='away'?`<path d="M35 46q5 6 10 0m22 0q5 6 10 0" fill="none" stroke="${color}" stroke-width="3"/>`:`<ellipse cx="40" cy="46" rx="4" ry="6" fill="${color}"/><ellipse cx="72" cy="46" rx="4" ry="6" fill="${color}"/>`;return `<svg class="robot" viewBox="0 0 112 116" aria-label="디디 ${st.title}"><ellipse cx="56" cy="108" rx="39" ry="5" fill="#d9c2af"/><rect x="24" y="78" width="64" height="24" rx="7" fill="#e6bdb2"/><rect x="28" y="97" width="19" height="9" rx="3" fill="#bf8d85"/><rect x="65" y="97" width="19" height="9" rx="3" fill="#bf8d85"/><rect x="5" y="24" width="102" height="57" rx="14" fill="#f3d5c6" stroke="#c99588" stroke-width="2"/><rect x="24" y="18" width="18" height="8" rx="2" fill="#e4b2a8"/><rect x="70" y="18" width="18" height="8" rx="2" fill="#e4b2a8"/><rect x="15" y="34" width="82" height="36" rx="10" fill="#4e4144"/>${eyes}<path d="${['normal','confirm','away'].includes(st.key)?'M46 57 Q56 68 66 57':'M47 62 Q56 52 65 62'}" fill="none" stroke="#fff4e8" stroke-width="2.4" stroke-linecap="round"/><path d="M56 22V8" stroke="#b98980" stroke-width="4"/><circle class="${['wait','warn','help'].includes(st.key)?'lamp':''}" cx="56" cy="8" r="7" fill="${color}"/><circle cx="56" cy="90" r="5" fill="${color}"/></svg>`}
+function scene(s){let p=s.pos,hot=s.pressure>=TH;return `<svg id="house" viewBox="0 0 420 285" role="img" aria-label="가상 주택. 방향키 또는 화면 클릭으로 이동"><defs><pattern id="wood" width="20" height="20" patternUnits="userSpaceOnUse"><rect width="20" height="20" fill="#f1dfc5"/><path d="M0 0V20" stroke="#e2ccad" stroke-width="1"/></pattern></defs><rect x="14" y="12" width="392" height="250" rx="13" fill="#dfc2aa"/><rect x="20" y="12" width="380" height="239" rx="10" fill="url(#wood)" stroke="#c9a993" stroke-width="2"/><path d="M20 18H400V32H20Z M20 18H32V251H20Z" fill="#f9eee1"/><path d="M20 18H400L394 12H27Z" fill="#fff7e9"/><path d="M20 251H400V263H20Z" fill="#c4a68e"/><rect x="34" y="35" width="116" height="96" rx="7" fill="#e6d8c1"/><text x="41" y="47" font-size="10" fill="#816b61">침실</text><rect x="48" y="54" width="76" height="58" rx="6" fill="#bca08b"/><rect x="48" y="49" width="76" height="58" rx="6" fill="#fff9ed"/><rect x="51" y="65" width="70" height="40" rx="5" fill="#e7bcb6"/><rect x="53" y="53" width="30" height="12" rx="4" fill="#fff"/><rect x="88" y="53" width="29" height="12" rx="4" fill="#fff"/><rect x="164" y="35" width="220" height="108" rx="8" fill="#ebd7be"/><text x="170" y="47" font-size="10" fill="#816b61">거실</text><rect x="191" y="53" width="145" height="44" rx="9" fill="#b78d83"/><rect x="191" y="47" width="145" height="43" rx="9" fill="#e7b6aa"/><rect x="202" y="54" width="56" height="26" rx="6" fill="#f4d0c3"/><rect x="269" y="54" width="56" height="26" rx="6" fill="#f4d0c3"/><rect x="220" y="112" width="80" height="23" rx="7" fill="#b99a7e"/><rect x="220" y="107" width="80" height="23" rx="7" fill="#fff3de"/><circle cx="350" cy="115" r="19" fill="#d1ad90"/><circle cx="350" cy="110" r="19" fill="#f9e9cf"/><rect x="339" y="96" width="23" height="22" rx="5" fill="#ecc5b8" stroke="#bd9187"/><rect x="343" y="100" width="15" height="11" rx="3" fill="#4e4144"/><circle cx="347" cy="104" r="1.5" fill="#f8e7d5"/><circle cx="354" cy="104" r="1.5" fill="#f8e7d5"/><text x="350" y="140" text-anchor="middle" font-size="10" fill="#735b53">디디</text><rect x="34" y="151" width="118" height="87" rx="7" fill="#e2d4b9"/><text x="42" y="162" font-size="10" fill="#816b61">현관</text><rect x="40" y="172" width="22" height="50" rx="3" fill="#b39177"/><path d="M40 172 64 160V211L40 222Z" fill="#bca086" stroke="#997e68"/><circle cx="57" cy="193" r="2" fill="#fff4d7"/><rect x="75" y="178" width="64" height="48" rx="8" fill="${hot?'#829d75':'#b37f77'}"/><rect x="75" y="174" width="64" height="48" rx="8" fill="${hot?'#a7c398':'#e5b8ad'}" stroke="${hot?'#63835b':'#b37f77'}" stroke-width="2"/><g fill="${hot?'#54764e':'#af776d'}"><ellipse cx="98" cy="198" rx="6" ry="10" transform="rotate(-17 98 198)"/><circle cx="95" cy="186" r="3"/><ellipse cx="116" cy="200" rx="6" ry="10" transform="rotate(17 116 200)"/><circle cx="119" cy="188" r="3"/></g><text x="107" y="236" text-anchor="middle" font-size="10" fill="#735b53">감압판</text><rect x="326" y="164" width="58" height="70" rx="7" fill="#e6cbb3"/><rect x="333" y="170" width="43" height="24" rx="4" fill="#fff3e1"/><circle cx="344" cy="181" r="7" fill="#b6aaa1"/><circle cx="365" cy="181" r="7" fill="#b6aaa1"/><rect x="333" y="201" width="43" height="26" rx="4" fill="#f4e2c8"/><text x="355" y="248" text-anchor="middle" font-size="10" fill="#735b53">주방</text><path d="M155 154H316" stroke="#ccb79e" stroke-dasharray="4 5"/><g transform="translate(${p.x} ${p.y})"><ellipse cy="9" rx="12" ry="5" fill="#735b53" opacity=".2"/><rect x="-7" y="-4" width="14" height="16" rx="5" fill="#829980"/><path d="M-4 10v6m8-6v6" stroke="#725e57" stroke-width="4" stroke-linecap="round"/><circle cy="-11" r="8" fill="#e5b499"/><path d="M-8 -12 Q-8 -23 3 -20 Q11 -18 8 -10 L3 -15Z" fill="#725346"/><circle cx="-2" cy="-10" r="1" fill="#59413d"/><circle cx="3" cy="-10" r="1" fill="#59413d"/></g><text x="210" y="279" text-anchor="middle" fill="#816b61" font-size="10">바닥을 클릭하거나 방향키로 움직여 보세요</text></svg>`}
+function move(s,x,y){let old=s.pos;let nx=Math.max(35,Math.min(386,x)),ny=Math.max(40,Math.min(240,y));let furniture=[[45,49,128,113],[186,44,340,100],[215,105,305,136],[331,92,370,132],[326,166,386,234],[36,170,65,222]];if(furniture.some(([l,t,r,b])=>nx>=l&&nx<=r&&ny>=t&&ny<=b))return;s.pos={x:nx,y:ny};let inPad=(p)=>p.x>=75&&p.x<=139&&p.y>=174&&p.y<=222;if(inPad(s.pos)&&!inPad(old))pressure(s,8.5);else if(!inPad(s.pos)&&inPad(old))pressure(s,0)}
+function sectionTitle(name,sub){return `<div class="subhead"><div><div class="eyebrow">${sub}</div><h2>${name}</h2></div><span class="demo">가상 시연</span></div>`}
+function sim(){let s=state,st=situation(s);return `<section class="panel sim">${sectionTitle('하드웨어 시뮬레이터','01 / HARDWARE')}<div class="stack"><div class="card simcard"><div class="row between"><h3>우리 집 · 가상 주택</h3><span class="muted clock">${when(s.now)}</span></div><div class="room">${scene(s)}</div><div class="row between"><div><span class="kbd">W A S D</span> <span class="kbd">↑ ↓ ← →</span><p class="hint">집 안 이동 · 가구 충돌 감지 · 매트 진입 시 자동 감지</p></div><div class="dpad"><span></span>${btn('↑','move','','data-dx="0" data-dy="-18"')}<span></span>${btn('←','move','','data-dx="-18" data-dy="0"')}${btn('↓','move','','data-dx="0" data-dy="18"')}${btn('→','move','','data-dx="18" data-dy="0"')}</div></div></div><div class="simgrid"><div class="card stack"><div class="row between"><h3>가상 감압판</h3>${btn(structure?'닫기':'내부 구조','structure','small')}</div><div class="metric"><small>힘 센서 · 가상 입력값</small><strong>${s.pressure.toFixed(1)} N</strong></div><div class="meter"><i style="width:${s.pressure*10}%"></i></div><label class="hint" for="pressure">감지 기준 ${TH} N 이상 · 가상 설정</label><input id="pressure" type="range" min="0" max="10" step="0.1" value="${s.pressure}" data-change="pressure">${btn(s.pressure>=TH?'발 떼기':'감압판 밟기','press','full primary')}${structure?`<div class="notice"><svg viewBox="0 0 160 70" width="100%"><rect x="10" y="8" width="140" height="12" rx="5" fill="#cf918a"/><path d="M35 22v13m90-13v13" stroke="#9b806c" stroke-width="3" stroke-dasharray="4 3"/><rect x="61" y="27" width="38" height="22" rx="4" fill="#d8b857"/><rect x="15" y="53" width="130" height="10" rx="3" fill="#ae9684"/><path d="M99 40h35v13" fill="none" stroke="#7b6f66" stroke-width="2"/></svg>매트 → 힘 전달판 → SPIKE 힘 센서 → 가상 허브 (개념도)</div>`:''}</div><div class="card stack"><div class="row between"><h3>알림 로봇 디디</h3><span class="status-label">${st.title}</span></div>${robot(s)}<p class="hint">${st.key==='wait'?'괜찮으신가요? 안부를 알려주세요!':st.key==='warn'||st.key==='help'?'보호자의 확인이 필요해요.':st.key==='away'?'조심히 다녀오세요.':'오늘도 좋은 하루 보내세요!'}</p>${btn('디디로 안부 확인','robot-check','full')}</div></div><div class="card stack"><div class="row between"><h3>발표용 시간 제어</h3><span class="muted">가상 시간만 변경</span></div><div class="two"><div class="metric"><small>마지막 활동/응답 이후</small><strong style="font-size:17px">${elapsed(anchor(s))}</strong></div><div class="metric"><small>본인 알림 기준</small><strong>${s.limit}시간</strong></div></div><div class="three">${[1,6,12].map(h=>btn('+'+h+'시간','advance','','data-hours="'+h+'"')).join('')}</div><div class="row">${btn(auto?'자동 가속 정지':'자동 가속 시작','auto',auto?'active':'primary')}<label class="hint">속도 <select id="speed" data-change="speed"><option value="10" ${autoSpeed===10?'selected':''}>10분/초</option><option value="30" ${autoSpeed===30?'selected':''}>30분/초</option><option value="60" ${autoSpeed===60?'selected':''}>1시간/초</option></select></label></div><div class="row">${btn(sound?'알림음 켜짐':'알림음 켜기','sound','small')}${btn('전체 초기화','reset','small')}${btn('독립 화면 3개 열기','open','small')}</div></div><div class="card stack"><h3>데이터 전달 흐름</h3><div class="flow"><div class="node ${s.pressure>=TH?'hot':''}"><b>▰</b>감압판</div>→<div class="node"><b>▣</b>가상 허브</div>→<div class="node"><b>▤</b>공통 상태</div>→<div class="node ${s.request||s.urgent?'hot':''}"><b>♡</b>두 웹앱</div></div><p class="hint">현재 상태: ${st.title} · ${storageOK?'브라우저 저장소 사용':'저장소 제한 · 통합 화면 권장'}</p><h3>시스템 이벤트 로그</h3><div class="log">${s.events.slice(0,25).map(e=>`<div>[${when(e.t)}] ${esc(e.text)}</div>`).join('')}</div></div></div></section>`}
+function counts(s){let today=new Date(s.now);today.setHours(0,0,0,0);let days=[];for(let i=6;i>=0;i--){let d=new Date(today);d.setDate(d.getDate()-i);let end=new Date(d);end.setDate(end.getDate()+1);days.push({label:(d.getMonth()+1)+'/'+d.getDate(),n:s.events.filter(e=>e.type==='activity'&&e.t>=+d&&e.t<+end).length})}return days}
+function chart(s){let ds=counts(s),max=Math.max(1,...ds.map(x=>x.n));return `<div class="chart" role="img" aria-label="최근 7일 활동 횟수 ${ds.map(d=>d.label+' '+d.n+'회').join(', ')}">${ds.map(d=>`<div class="barcol"><span>${d.n}</span><div class="bartrack"><div class="bar" style="height:${d.n/max*100}%"></div></div><span>${d.label}</span></div>`).join('')}</div>`}
+function timeline(list){return `<div class="timeline scroll">${list.length?list.slice(0,35).map(e=>`<div class="event"><time>${when(e.t)}</time>${esc(e.text)}</div>`).join(''):'<p class="muted">아직 기록이 없어요.</p>'}</div>`}
+function navPhone(role){let items=role==='user'?[['home','⌂','홈'],['activity','▥','활동 기록'],['messages','♡','안부 메시지'],['settings','⚙','설정']]:[['home','⌂','홈'],['messages','♡','안부 메시지'],['alerts','♧','알림'],['activity','▥','활동 기록']];return `<nav class="footnav" aria-label="${role==='user'?'사용자':'보호자'} 메뉴">${items.map(([key,ic,n])=>btn(`<span>${ic}</span>${n}`,'tab',tabs[role]===key?'active':'',`data-role="${role}" data-tab="${key}"`)).join('')}</nav>`}
+function metrics(s){return `<div class="two"><div class="card metric"><small>마지막 감압판 활동</small><strong style="font-size:16px">${elapsed(s.lastActivity)}</strong><small>${s.lastActivity==null?'아직 활동 없음':when(s.lastActivity)}</small></div><div class="card metric"><small>오늘 활동 감지</small><strong>${counts(s)[6].n}회</strong><small>가상 센서 기록</small></div></div>`}
+function hero(s,g=false){let st=situation(s);return `<div class="hero status-${st.key}">${g?`<div class="bigicon" aria-hidden="true">${st.icon}</div>`:iconArt()}<div class="status-label">${g?'소중한 사람의 현재 상태':'나의 안부 상태'}</div><h2>${st.title}</h2><p style="font-size:12px">${esc(st.desc)}</p>${s.request?`<small>요청 시각 ${when(s.request.at)}${s.request.escalated?' · 보호자 알림 전달됨':''}</small>`:''}</div>`}
+function dateInput(t){let d=new Date(t),pad=n=>String(n).padStart(2,'0');return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`}
+function messages(s,role){let other=role==='user'?'보호자':'사용자';let quick=role==='user'?['잘 지내고 있어요!','밥 먹었어요.','이따 연락할게요.']:['오늘도 좋은 하루 보내!','밥 잘 챙겨 먹었어?','언제든 연락해.'];return `<div class="card stack"><h3>${other}와 안부 나누기</h3><div class="stack scroll">${s.messages.length?s.messages.slice(-40).map(m=>`<div class="bubble ${m.from===role?'mine':''}"><small>${m.from===role?'나':other} · ${when(m.t)}</small>${esc(m.text)}</div>`).join(''):'<p class="muted">첫 안부 메시지를 보내 보세요.</p>'}</div><small>간편 메시지</small>${quick.map(t=>btn(esc(t),'quick','small',`data-role="${role}" data-text="${esc(t)}"`)).join('')}<div class="split"><input aria-label="메시지 입력" id="msg-${role}" data-draft="${role}" maxlength="300" placeholder="따뜻한 안부를 전해요" value="${esc(drafts[role])}">${btn('전송','send','primary',`data-role="${role}"`)}</div><p class="hint">동일 브라우저의 상대 화면에만 전달됩니다.</p></div>`}
+function activity(s){return `<div class="card stack"><h3>최근 7일 감압판 활동</h3>${chart(s)}<p class="hint">단위: 회 · 시연 중 생성된 가상 기록만 집계</p></div><div class="card stack"><h3>오늘의 활동 및 안부 이력</h3>${timeline(s.events.filter(e=>['activity','check'].includes(e.type)&&day(e.t)===day(s.now)))}</div><div class="card stack"><h3>최근 직접 안부 확인</h3>${timeline(s.events.filter(e=>e.type==='check'))}<p class="hint">활동 감지는 직접 안부 확인 또는 건강 진단이 아닙니다.</p></div>`}
+function alerts(s,role){return `<div class="card stack"><h3>받은 알림</h3>${timeline(s.notices.filter(n=>n.to===role).map(n=>({t:n.t,text:n.text})))}</div>`}
+function user(){let s=state,t=tabs.user,latest=[...s.messages].reverse().find(m=>m.from==='guardian');return `<section class="panel user">${sectionTitle('사용자 웹앱','02 / USER')}<div class="phone ${large?'large':''}"><div class="stack"><div class="row between"><div><div class="eyebrow">나의 일상</div><h2>${t==='home'?'오늘도 잘 지내고 있나요?':t==='activity'?'나의 활동 기록':t==='messages'?'안부 메시지':t==='alerts'?'알림 센터':'나의 설정'}</h2></div>${btn('알림 '+s.notices.filter(n=>n.to==='user').length,'tab','small','data-role="user" data-tab="alerts"')}</div>${t==='home'?`${hero(s)}<div class="card stack">${btn('♡ 저는 괜찮아요','okay','primary full')}<div class="two">${btn('연락해 주세요','contact','full')}${btn('도움이 필요해요','help','full danger')}</div><p class="hint">도움 요청은 보호자 화면으로 즉시 전달되는 시연입니다. 실제 긴급 연락은 별도로 해야 합니다.</p></div>${metrics(s)}<div class="card stack"><div class="row between"><h3>외출 모드</h3><span class="muted">${s.away?'외출 중':'꺼짐'}</span></div><p class="muted">${s.away?'귀가 예정: '+when(s.away.until):'외출 동안 자동 안부 요청을 잠시 쉬어요.'}</p><label class="hint" for="return">예상 귀가 날짜 및 시간</label><input id="return" type="datetime-local" value="${dateInput(s.away?s.away.until:s.now+6*H)}"><div class="row">${s.away?btn('귀가 시간 변경','away-set','small')+btn('1시간 연장','away-more','small')+btn('집에 도착했어요','return','primary small'):btn('외출 시작','away-set','primary full')}</div></div><div class="card soft stack"><h3>오늘 도착한 안부</h3><p>${latest?esc(latest.text):'소중한 사람에게 먼저 안부를 전해 보세요.'}</p>${btn('안부 메시지 열기','tab','small','data-role="user" data-tab="messages"')}</div>`:t==='activity'?activity(s):t==='messages'?messages(s,'user'):t==='alerts'?alerts(s,'user'):`<div class="card stack"><h3>안부 확인 기준 시간</h3><p class="muted">현재 ${s.limit}시간 · 본인 확인 요청 이후 1시간 미응답 시 보호자에게 전달</p><div class="two">${[6,8,12,24].map(n=>btn(n+'시간','limit',s.limit===n?'active':'',`data-value="${n}"`)).join('')}</div><label class="hint" for="customLimit">직접 입력 (1~72시간, 시연용)</label><div class="split"><input type="number" id="customLimit" min="1" max="72" step="0.5" value="${s.limit}">${btn('저장','limit-custom','primary')}</div><p class="hint">실제 안전성을 검증한 기준이 아닙니다.</p></div><div class="card stack"><h3>접근성 및 기기</h3>${btn(large?'일반 글씨로 전환':'큰 글씨 모드 켜기','large','full')}${btn(s.soundRobot?'디디 알림음: 사용':'디디 알림음: 끔','robot-sound','full')}${btn(sound?'이 화면 소리 켜짐':'이 화면 알림음 켜기','sound','full')}<p class="muted">연결된 기기: 가상 감압판 · 디디</p><p class="muted">연결된 보호자: 우리 가족 (1명, 가상)</p></div>`}</div>${navPhone('user')}</div></section>`}
+function guardian(){let s=state,t=tabs.guardian;return `<section class="panel guardian">${sectionTitle('보호자 웹앱','03 / GUARDIAN')}<div class="phone"><div class="stack"><div class="row between"><div><div class="eyebrow">우리 가족 · 1명</div><h2>${t==='home'?'소중한 사람의 오늘':t==='messages'?'안부 메시지':t==='alerts'?'알림 센터':'활동 기록'}</h2></div>${btn('알림 '+s.notices.filter(n=>n.to==='guardian').length,'tab','small','data-role="guardian" data-tab="alerts"')}</div>${t==='home'?`${hero(s,true)}${metrics(s)}<div class="card stack"><h3>안부 확인 및 대응</h3>${btn('사용자와 디디에게 안부 요청','ask','primary full')}<div class="two">${btn('전화 연락 시연','call')}${btn('메시지 보내기','tab','','data-role="guardian" data-tab="messages"')}</div>${btn('직접 안전 확인 완료','guardian-check','full')}${btn('안전 확인이 어려워요','further','full')}<p class="hint">실제 통화·신고가 아닙니다. 추가 대응이 필요하면 보호자가 직접 관련 기관에 연락해야 합니다.</p></div><div class="card stack"><h3>최근 7일 활동</h3>${chart(s)}<p class="hint">활동 횟수는 안전이나 고립 정도의 직접 지표가 아닙니다.</p></div><div class="card stack"><h3>안부 타임라인</h3>${timeline(s.events.filter(e=>['activity','check','request','alert','away','response','action'].includes(e.type)).slice(0,6))}</div>`:t==='messages'?messages(s,'guardian'):t==='activity'?activity(s):`${alerts(s,'guardian')}<div class="card stack">${btn(s.soundGuardian?'보호자 알림음: 사용':'보호자 알림음: 끔','guardian-sound','full')}${btn(sound?'이 화면 소리 켜짐':'이 화면 알림음 켜기','sound','full')}<p class="hint">브라우저 제한으로 처음에는 버튼을 눌러 소리를 활성화해야 합니다.</p></div>`}</div>${navPhone('guardian')}</div></section>`}
+function render(){let active=document.activeElement,focus=active&&active.id,selection=active&&active.tagName==='INPUT'&&['text','search'].includes(active.type)?[active.selectionStart,active.selectionEnd]:null;let vals={};for(let id of ['return','customLimit']){let el=document.getElementById(id);if(el&&el.dataset.edited==='1')vals[id]=el.value}app.className='layout '+(mode==='all'?'all':'single '+(mode==='sim'?'':'mobile'));app.innerHTML=(mode==='all'||mode==='sim'?sim():'')+(mode==='all'||mode==='user'?user():'')+(mode==='all'||mode==='guardian'?guardian():'');for(let [id,value] of Object.entries(vals)){let el=document.getElementById(id);if(el){el.value=value;el.dataset.edited='1'}}if(focus){let el=document.getElementById(focus);if(el){el.focus({preventScroll:true});if(selection)try{el.setSelectionRange(...selection)}catch(e){}}}}
+function send(role,text){text=String(text||'').trim().slice(0,300);if(!text)return;drafts[role]='';update(s=>{s.messages.push({from:role,text,t:s.now});s.messages=s.messages.slice(-100);notify(s,role==='user'?'guardian':'user','안부 메시지: '+text);event(s,'message',(role==='user'?'사용자':'보호자')+' 메시지 전달')})}
+function setLimit(n){if(!Number.isFinite(n)||n<1||n>72){toast('1~72시간 사이로 입력해 주세요.');return}let el=document.getElementById('customLimit');if(el)delete el.dataset.edited;update(s=>{s.limit=n;event(s,'system','안부 확인 기준 '+n+'시간으로 설정')})}
+app.addEventListener('click',e=>{let b=e.target.closest('[data-act]');if(!b){let svg=e.target.closest('#house');if(svg){let pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;let q=pt.matrixTransform(svg.getScreenCTM().inverse());update(s=>move(s,q.x,q.y))}return}let d=b.dataset;switch(d.act){case 'tab':tabs[d.role]=d.tab;render();break;case 'move':update(s=>move(s,s.pos.x+Number(d.dx),s.pos.y+Number(d.dy)));break;case 'structure':structure=!structure;render();break;case 'press':update(s=>pressure(s,s.pressure>=TH?0:8.5));break;case 'advance':update(s=>{s.now+=Number(d.hours)*H;event(s,'time',Number(d.hours)+'시간 가상 경과')});break;case 'auto':auto=!auto;render();break;case 'sound':if(sound){sound=false;render();toast('이 화면의 시연 알림음을 껐어요.')}else arm();break;case 'reset':resetAll();break;case 'open':for(let v of ['sim','user','guardian'])window.open('?view='+v,'_blank');toast('팝업이 차단되면 상단 메뉴를 새 탭에서 각각 열어 주세요.');break;case 'robot-check':update(s=>check(s,'디디 버튼'));break;case 'okay':update(s=>check(s,'사용자 웹앱'));break;case 'contact':case 'help':update(s=>{s.urgent=d.act;event(s,'response',d.act==='help'?'사용자 직접 도움 요청':'사용자 직접 연락 요청');notify(s,'guardian',d.act==='help'?'사용자가 도움을 요청했어요.':'사용자가 연락을 요청했어요.')});break;case 'away-set':{let el=document.getElementById('return'),until=new Date(el.value).getTime();if(!Number.isFinite(until)||until<=state.now){toast('가상 현재 시각 이후의 귀가 시간을 선택해 주세요.');break}if(state.urgent){toast('먼저 도움/연락 요청을 확인해 주세요.');break}delete el.dataset.edited;update(s=>{s.away={until};clearRequest(s);event(s,'away','외출 모드 설정 · '+when(until));notify(s,'guardian','외출 중 · '+when(until)+' 귀가 예정')});break}case 'away-more':update(s=>{if(s.away){s.away.until+=H;event(s,'away','귀가 예정 1시간 연장');notify(s,'guardian','귀가 예정 변경 · '+when(s.away.until))}});break;case 'return':update(s=>{s.away=null;event(s,'away','사용자가 직접 귀가 확인');check(s,'귀가 버튼')});break;case 'limit':setLimit(Number(d.value));break;case 'limit-custom':setLimit(Number(document.getElementById('customLimit').value));break;case 'large':large=!large;render();break;case 'robot-sound':update(s=>s.soundRobot=!s.soundRobot);break;case 'guardian-sound':update(s=>s.soundGuardian=!s.soundGuardian);break;case 'ask':update(s=>{if(s.request){notify(s,'user','보호자가 다시 안부를 요청했어요.');event(s,'request','보호자 재요청 · 기존 타이머 유지')}else openRequest(s,s.now,'보호자 직접 안부 요청')});break;case 'call':update(s=>event(s,'action','보호자 전화 연락 시도 (가상 시연)'));toast('실제 전화 없이 연락 시도만 기록했어요.');break;case 'guardian-check':if(confirm('직접 연락하여 안전을 확인한 상황으로 기록할까요?'))update(s=>{check(s,'보호자 직접 확인');notify(s,'user','보호자가 안부 확인을 완료했어요.')});break;case 'further':update(s=>{s.urgent='further';event(s,'action','보호자 안전 확인 어려움 · 추가 대응 필요');notify(s,'user','보호자가 추가 확인이 필요하다고 기록했어요.');notify(s,'guardian','추가 대응 필요 · 실제 상황에서는 직접 기관에 연락하세요.')});break;case 'quick':send(d.role,d.text);break;case 'send':send(d.role,drafts[d.role]);break}});
+app.addEventListener('input',e=>{let el=e.target;if(el.dataset.draft)drafts[el.dataset.draft]=el.value;if(['return','customLimit'].includes(el.id))el.dataset.edited='1'});app.addEventListener('change',e=>{let el=e.target;if(el.dataset.change==='pressure')update(s=>pressure(s,el.value));if(el.dataset.change==='speed'){autoSpeed=Number(el.value);render()}});
+window.addEventListener('keydown',e=>{if(e.target.matches('input,textarea,select,button')||e.ctrlKey||e.metaKey||e.altKey||!(mode==='sim'||mode==='all'))return;let delta={ArrowLeft:[-18,0],a:[-18,0],ArrowRight:[18,0],d:[18,0],ArrowUp:[0,-18],w:[0,-18],ArrowDown:[0,18],s:[0,18]}[e.key]||{a:[-18,0],d:[18,0],w:[0,-18],s:[0,18]}[e.key.toLowerCase()];if(delta){e.preventDefault();update(s=>move(s,s.pos.x+delta[0],s.pos.y+delta[1]))}});app.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset.draft){e.preventDefault();let r=e.target.dataset.draft;send(r,drafts[r])}});
+setInterval(()=>{if(auto&&document.visibilityState==='visible'){const latest=load();if(latest&&(latest.resetId||0)!==(state.resetId||0)){receive(latest);return}update(s=>s.now+=autoSpeed*M)}},1000);render();
+
+</script>
+</body>
+</html>
